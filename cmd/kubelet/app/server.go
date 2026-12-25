@@ -618,6 +618,7 @@ func getReservedCPUs(logger logr.Logger, machineInfo *cadvisorapi.MachineInfo, c
 }
 
 func run(ctx context.Context, s *options.KubeletServer, kubeDeps *kubelet.Dependencies, featureGate featuregate.FeatureGate) (err error) {
+	kubelet.ApplyPathOverrides(s.ContainerLogsDir, s.DevicePluginDir)
 	logger := klog.FromContext(ctx)
 	// NewHealthChecker returns an error indicating that the watchdog is configured but the configuration is incorrect,
 	// the kubelet will not be started.
@@ -1309,6 +1310,7 @@ func createAndInitKubelet(
 	// TODO: block until all sources have delivered at least one update to the channel, or break the sync loop
 	// up into "per source" synchronizations
 
+	kubelet.ApplyPathOverrides(kubeServer.ContainerLogsDir, kubeServer.DevicePluginDir)
 	k, err = kubelet.NewMainKubelet(
 		ctx,
 		&kubeServer.KubeletConfiguration,
