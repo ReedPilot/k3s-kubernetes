@@ -21,6 +21,19 @@ and microservices-oriented, consider joining the CNCF.
 For details about who's involved and how Kubernetes plays a role,
 read the CNCF [announcement].
 
+## Configurable data paths
+
+This branch is based on `v1.36.5-k3s1`. It is the Kubernetes tree used to build the kubelet embedded in k3s. It keeps the official default paths and adds kubelet flags so container logs and device plugins can live outside the system directories.
+
+| Flag | Default | Purpose |
+| --- | --- | --- |
+| `--container-logs-dir` | `/var/log/containers` | Directory for container log symlinks |
+| `--device-plugin-dir` | `/var/lib/kubelet/device-plugins` | Directory for the kubelet device-plugin socket |
+
+k3s passes these flags with `--kubelet-arg`.
+
+
+
 ----
 
 ## To start using K8s
